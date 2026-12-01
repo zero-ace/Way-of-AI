@@ -41,8 +41,8 @@ dialog{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-
 <details id=ch open><summary>💬 چت با هوش مصنوعی درباره‌ی همین صفحه</summary><div id=sg></div><div id=log></div><div class=ib><input id=in placeholder="سؤالت را بنویس…"><button id=send>ارسال</button></div></details></main>
 <dialog id=cfg><h3>تنظیمات</h3>
 <label>کلید Gemini API (رایگان از aistudio.google.com/apikey)<input id=ky type=password dir=ltr style="width:100%"></label>
-<label>مدل‌ها و سقف روزانه (هر خط: id,سقف)؛ اولین خط پیش‌فرض است<textarea id=mdl rows=4 dir=ltr style="width:100%"></textarea></label>
-<p><button id=exp>Export</button> <label style="display:inline"><span class=btn style="border:1px solid var(--bd);border-radius:8px;padding:4px 10px;cursor:pointer">Import</span><input id=imp type=file accept=.json hidden></label></p>
+<label>مدل‌ها و سقف روزانه (هر خط: id,سقف تخمینی)؛ اولین خط پیش‌فرض است<textarea id=mdl rows=4 dir=ltr style="width:100%"></textarea></label>
+<p><button id=det>تشخیص خودکار مدل‌ها</button></p><p><button id=exp>Export</button> <label style="display:inline"><span class=btn style="border:1px solid var(--bd);border-radius:8px;padding:4px 10px;cursor:pointer">Import</span><input id=imp type=file accept=.json hidden></label></p>
 <p><button id=svc>ذخیره</button> <button id=cls>بستن</button></p></dialog>
 <div id=ts hidden></div>
 <script>
@@ -61,7 +61,7 @@ const C=[
 ['فصل ۱۰ · تاریخچه‌ی هوش مصنوعی','مدل‌ها و ایده‌های قدیمی','Perceptron, Dartmouth workshop, AI winter, Expert systems, Genetic algorithms, Fuzzy logic, Bayesian network, AlexNet, GAN, Attention Is All You Need, History of large language models'],
 ['فصل ۱۱ · مسیر پژوهشگر مستقل','مقاله، پیاده‌سازی، انتشار','Reading research papers, arXiv, Reproducing papers, Information theory, Statistical learning theory, Kaggle, Open source contribution, Writing a research paper']
 ].map(c=>[c[0],c[1],c[2].split(', ')]);
-const D={key:'',lvl:'intermediate',model:0,theme:'dark',models:[["gemini-2.5-flash-lite",1000],["gemini-2.5-flash",250],["gemini-2.5-pro",100]],use:{},done:{},saved:{},idx:{}};
+const D={key:'',lvl:'intermediate',model:0,theme:'dark',models:[["gemini-3.5-flash-lite",100],["gemini-3.5-flash",50]],disc:0,ex:{},use:{},done:{},saved:{},idx:{}};
 let S=Object.assign({},D,JSON.parse(LS.getItem('wk:s')||'{}')),path=[],cur=null,tk=0,hist=[],QZ=[];
 const save=()=>LS.setItem('wk:s',JSON.stringify(S)),day=()=>new Date().toISOString().slice(0,10),used=m=>(S.use[day()]||{})[m]||0;
 const slug=t=>t.toLowerCase().trim().replace(/\s+/g,' '),key=t=>'wk:a:'+S.lvl+':'+slug(t);
@@ -74,17 +74,27 @@ const DS=['از کجا شروع کنم و ترتیب مطالعه چیست؟','�
 function mSel(){$('#m').innerHTML=S.models.map((m,i)=>`<option value=${i}>${m[0].replace('gemini-','')} · مانده ${Math.max(0,m[1]-used(m[0]))}/${m[1]}</option>`).join('');$('#m').value=S.model}
 function dl(){$('#dl').innerHTML=[...new Set([...Object.values(S.idx),...C.flatMap(c=>c[2])])].map(x=>`<option value="${esc(x)}">`).join('')}
 
-async function ai(sys,msgs,json){
+async function disc(){
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':S.key}});const d=await r.json();if(!r.ok)throw Error(d.error?.message||r.status);
+ const ids=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-[\d.]+-flash/.test(n)&&!/image|tts|live|audio|embed|robot|exp/.test(n));
+ const v=n=>parseFloat(n.match(/gemini-([\d.]+)/)[1]),lt=n=>/lite/.test(n)?1:0;ids.sort((a,b)=>v(b)-v(a)||lt(b)-lt(a));
+ if(!ids.length)throw Error('مدل مناسبی برای این کلید پیدا نشد');
+ const old=Object.fromEntries(S.models);S.models=ids.slice(0,4).map(n=>[n,old[n]||100]);S.model=0;S.disc=1;save();mSel()}
+async function ai(sys,msgs,json,retry){
  if(!S.key){cfgOpen();throw Error('ابتدا کلید API را در تنظیمات وارد کن')}
- const order=[S.model,...S.models.map((_,i)=>i).filter(i=>i!=S.model)];let err='';
- for(const i of order){const[id,lim]=S.models[i];if(used(id)>=lim)continue;
-  try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${id}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:msgs.map(m=>({role:m[0],parts:[{text:m[1]}]})),generationConfig:json?{responseMimeType:'application/json'}:{}})});
-   const d=await r.json();
-   if(!r.ok){err=d.error?.message||r.status;if(r.status==429)S.use={[day()]:{...(S.use[day()]||{}),[id]:lim}};if(r.status==429||r.status>=500||r.status==404)continue;throw Error(err)}
-   const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(!t)throw Error('پاسخ خالی بود');
-   S.use={[day()]:{...(S.use[day()]||{}),[id]:used(id)+1}};save();mSel();return t}
-  catch(e){if(e.message&&!/Failed to fetch/.test(e.message)&&!err)err=e.message;if(/Failed to fetch/.test(e.message))throw Error('اتصال برقرار نشد (VPN/اینترنت را بررسی کن)');throw e}}
- throw Error(err?'همه‌ی مدل‌ها پر یا ناموجودند: '+err:'سهمیه‌ی امروز همه‌ی مدل‌ها تمام شده است');
+ if(!S.disc){try{await disc()}catch(e){}}
+ const order=[S.model,...S.models.map((_,i)=>i).filter(i=>i!=S.model)];let err='',nf=0;
+ for(const i of order){const id=S.models[i][0];if((S.ex||{})[day()+id])continue;let r;
+  try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${id}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:msgs.map(m=>({role:m[0],parts:[{text:m[1]}]})),generationConfig:json?{responseMimeType:'application/json'}:{}})})}
+  catch(e){throw Error('اتصال برقرار نشد (VPN/اینترنت را بررسی کن)')}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){const m=d.error?.message||String(r.status);err=m;if(r.status==404)nf++;
+   if(r.status==429&&/PerDay/i.test(JSON.stringify(d.error||'')))S.ex={...(S.ex||{}),[day()+id]:1};
+   if([429,404,500,502,503].includes(r.status))continue;throw Error(m)}
+  const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(!t)throw Error('پاسخ خالی بود');
+  S.use={[day()]:{...(S.use[day()]||{}),[id]:used(id)+1}};save();mSel();return t}
+ if(nf&&!retry){S.disc=0;try{await disc()}catch(e){}return ai(sys,msgs,json,1)}
+ throw Error('همه‌ی مدل‌ها پر یا ناموجودند: '+err)
 }
 const SYS=()=>`You are an expert tutor writing a Wikipedia-style article for a Persian-speaking self-learner studying AI/ML and freelancing. Reader level: ${S.lvl}. Reply in EXACTLY this format, no extra text:
 IMGQ: up to 2 short English Wikimedia Commons search keywords for useful illustrations, separated by | (or NONE)
@@ -155,7 +165,7 @@ document.addEventListener('click',e=>{const T=e.target,a=T.closest('a.t');
  if(T.dataset.q!=null)return ans(T);
  if(T.dataset.s){$('#in').value=T.dataset.s;return send()}
  if(T.dataset.d!=null)return;
- ({home,ex:expand,qz:quiz,send,cfgb:cfgOpen,exp,cls:()=>$('#cfg').close(),
+ ({home,det:async()=>{try{S.key=$('#ky').value.trim()||S.key;await disc();$('#mdl').value=S.models.map(m=>m.join(',')).join('\n');toast('مدل‌ها به‌روز شد ✓')}catch(e){toast(e.message)}},ex:expand,qz:quiz,send,cfgb:cfgOpen,exp,cls:()=>$('#cfg').close(),
   hg(){$('#ch').open=true;$('#in').value='با توجه به این نقشه‌راه، از کجا شروع کنم و ترتیب مطالعه‌ی پیشنهادی تو چیست؟';send();$('#ch').scrollIntoView()},
   bm(){S.saved[cur.t]=!S.saved[cur.t];save();T.textContent=S.saved[cur.t]?'★':'☆'},
   mdx(){dlf(cur.t+'.md',`# ${cur.t}\n\n${cur.en}\n\n## ترجمه‌ی فارسی\n\n${cur.fa}`,'text/markdown')},
