@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ویکی یادگیری هوش مصنوعی</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+:root{--bg:#0e1116;--fg:#e4e7ec;--card:#171b22;--bd:#2a303b;--ac:#5aa9ff}
+[data-t=light]{--bg:#fff;--fg:#1a1d23;--card:#f3f5f8;--bd:#d6dce5;--ac:#0b63ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.95 Vazirmatn,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+header input{flex:1 1 150px;min-width:0}
+input,select,button,textarea{font:inherit;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:4px 10px}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--ac)}button:disabled{opacity:.5}
+nav#c{max-width:820px;margin:auto;padding:6px 14px 0;font-size:14px;overflow-x:auto;white-space:nowrap}nav a{color:var(--ac);cursor:pointer}
+main{max-width:820px;margin:auto;padding:8px 14px 50px}
+a.t{color:var(--ac);cursor:pointer;border-bottom:1px dotted var(--ac)}
+h1{font-size:1.7em;margin:.4em 0;border-bottom:1px solid var(--bd)}h2,h3{margin:1.2em 0 .3em}
+.art{overflow-wrap:anywhere}.art[dir=ltr]{text-align:left}.art table{display:block;overflow-x:auto;border-collapse:collapse}.art td,.art th{border:1px solid var(--bd);padding:4px 8px}
+pre{direction:ltr;text-align:left;overflow:auto;border-radius:8px;background:#0d1117;margin:1em 0}pre code{padding:12px!important;display:block}
+:not(pre)>code{direction:ltr;unicode-bidi:embed;background:var(--card);padding:1px 5px;border-radius:5px}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+figure{margin:10px 0;text-align:center}figure img{max-width:100%;max-height:340px;border-radius:8px;background:#fff}figcaption{font-size:12px;opacity:.7}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.nx a{display:inline-block;margin:3px 0 3px 12px}
+.bar{height:8px;background:var(--card);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+details{border:1px solid var(--bd);border-radius:10px;margin:8px 0;padding:4px 12px;background:var(--card)}summary{cursor:pointer;padding:4px 0}summary small{opacity:.7}
+.r{display:flex;gap:8px;align-items:center}.ld,.er{padding:30px;text-align:center}.er{color:#ff7b7b}
+.q{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:8px 0}.q button{display:block;width:100%;text-align:start;margin:4px 0}.ok{background:#14532d!important;color:#fff!important}.bad{background:#7f1d1d!important;color:#fff!important}
+#ch{margin-top:24px;position:relative}#log{max-height:340px;overflow:auto;margin:6px 0}.u{background:var(--card);border-radius:10px;padding:4px 10px;margin:6px 0}.b{padding:2px 10px;margin:6px 0;border-right:3px solid var(--ac)}
+#sg button{margin:3px 0 3px 6px;font-size:13px}.ib{display:flex;gap:6px}.ib input{flex:1;min-width:0}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:12px;width:min(92vw,480px)}dialog label{display:block;margin:8px 0}
+#ts{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#7f1d1d;color:#fff;padding:8px 16px;border-radius:10px;z-index:9;max-width:90vw}
+@media print{header,nav,#ch,.tb{display:none}:root{--bg:#fff;--fg:#000}}
+</style></head><body>
+<header><button id=home title="صفحه اول">🏠</button><input id=sq list=dl placeholder="جستجوی هر مفهوم و ساخت مقاله…"><datalist id=dl></datalist>
+<select id=lv title="سطح توضیح"><option value=beginner>مبتدی<option value=intermediate>متوسط<option value=advanced>پیشرفته</select>
+<select id=m title="مدل و سهمیه‌ی باقی‌مانده‌ی امروز"></select><button id=cfgb title="تنظیمات">⚙</button><button id=th title="تم">🌓</button></header>
+<nav id=c></nav>
+<main><div id=v></div>
+<details id=ch open><summary>💬 چت با هوش مصنوعی درباره‌ی همین صفحه</summary><div id=sg></div><div id=log></div><div class=ib><input id=in placeholder="سؤالت را بنویس…"><button id=send>ارسال</button></div></details></main>
+<dialog id=cfg><h3>تنظیمات</h3>
+<label>کلید Gemini API (رایگان از aistudio.google.com/apikey)<input id=ky type=password dir=ltr style="width:100%"></label>
+<label>مدل‌ها و سقف روزانه (هر خط: id,سقف)؛ اولین خط پیش‌فرض است<textarea id=mdl rows=4 dir=ltr style="width:100%"></textarea></label>
+<p><button id=exp>Export</button> <label style="display:inline"><span class=btn style="border:1px solid var(--bd);border-radius:8px;padding:4px 10px;cursor:pointer">Import</span><input id=imp type=file accept=.json hidden></label></p>
+<p><button id=svc>ذخیره</button> <button id=cls>بستن</button></p></dialog>
+<div id=ts hidden></div>
+<script>
+const $=s=>document.querySelector(s),LS=localStorage;
+const C=[
+['فصل ۰ · پایه‌ها','پایتون، ابزارها و ریاضی لازم','Python best practices, Git and GitHub, Linux and Terminal, Docker, Linear algebra for ML, Probability and statistics, Calculus and gradients, Optimization basics'],
+['فصل ۱ · کار با داده','NumPy، pandas، SQL و تحلیل','NumPy, pandas, Data cleaning, Data visualization, SQL, Exploratory data analysis, Hypothesis testing'],
+['فصل ۲ · یادگیری ماشین سنتی','مدل‌های درختی، رگرسیون، خوشه‌بندی، سری زمانی','Supervised learning basics, Overfitting and bias-variance, Cross-validation, Linear regression, Logistic regression, k-nearest neighbors, Support vector machine, Naive Bayes, Decision tree, Random forest, XGBoost, LightGBM, K-means, PCA, Anomaly detection, Feature engineering, Imbalanced data, Time series forecasting, Hyperparameter tuning, scikit-learn'],
+['فصل ۳ · یادگیری عمیق و PyTorch','شبکه‌های عصبی و آموزش مدل','PyTorch tensors, Autograd, Training loop, Backpropagation, Activation functions, Loss functions, SGD and Adam optimizers, Regularization, CNN, RNN and LSTM, Transfer learning, Hugging Face Transformers, Experiment tracking'],
+['فصل ۴ · NLP و مدل‌های زبانی','نحوه‌ی کار LLMها','Tokenization, Word embeddings, Attention mechanism, Transformer, BERT, GPT, Pretraining of LLMs, RLHF and DPO, Scaling laws, Temperature and top-p sampling, KV cache, Build a mini GPT, Sentiment analysis'],
+['فصل ۵ · API و ایجنت‌ها ⭐','مهم‌ترین فصل برای درآمد','LLM APIs, Structured output, Tool use (function calling), Prompt engineering, LLM evaluation, RAG, Vector databases, Embeddings search, AI agents, Multi-agent systems, Model Context Protocol, FastAPI, Deploying AI apps'],
+['فصل ۶ · اتوماسیون و Crawler ⭐','جمع‌آوری داده و ساخت ابزار','Web scraping, Playwright, Scrapy, Proxies and rate limiting, Data pipelines, n8n automation, Telegram bots, Workflow automation, Task scheduling'],
+['فصل ۷ · مدل محلی و Fine-tuning','اجرای مدل روی سیستم شخصی','Running LLMs locally, Ollama, llama.cpp, Quantization, LoRA, QLoRA, Instruction dataset creation, Synthetic data, vLLM, GPU cloud'],
+['فصل ۸ · هوش مصنوعی در بازار مالی','رژیم بازار، sentiment، backtest','Financial time series features, Market regime detection, Hidden Markov model, Change-point detection, Financial sentiment analysis, Backtesting, Look-ahead bias, Risk management'],
+['فصل ۹ · MLOps','ورود مدل به production','CI/CD for ML, DVC, Model monitoring, Data drift, MLflow'],
+['فصل ۱۰ · تاریخچه‌ی هوش مصنوعی','مدل‌ها و ایده‌های قدیمی','Perceptron, Dartmouth workshop, AI winter, Expert systems, Genetic algorithms, Fuzzy logic, Bayesian network, AlexNet, GAN, Attention Is All You Need, History of large language models'],
+['فصل ۱۱ · مسیر پژوهشگر مستقل','مقاله، پیاده‌سازی، انتشار','Reading research papers, arXiv, Reproducing papers, Information theory, Statistical learning theory, Kaggle, Open source contribution, Writing a research paper']
+].map(c=>[c[0],c[1],c[2].split(', ')]);
+const D={key:'',lvl:'intermediate',model:0,theme:'dark',models:[["gemini-2.5-flash-lite",1000],["gemini-2.5-flash",250],["gemini-2.5-pro",100]],use:{},done:{},saved:{},idx:{}};
+let S=Object.assign({},D,JSON.parse(LS.getItem('wk:s')||'{}')),path=[],cur=null,tk=0,hist=[],QZ=[];
+const save=()=>LS.setItem('wk:s',JSON.stringify(S)),day=()=>new Date().toISOString().slice(0,10),used=m=>(S.use[day()]||{})[m]||0;
+const slug=t=>t.toLowerCase().trim().replace(/\s+/g,' '),key=t=>'wk:a:'+S.lvl+':'+slug(t);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const toast=m=>{const t=$('#ts');t.textContent=m;t.hidden=false;clearTimeout(t.h);t.h=setTimeout(()=>t.hidden=true,5000)};
+const dlf=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()};
+const hl=()=>document.querySelectorAll('pre code:not(.hljs)').forEach(b=>hljs.highlightElement(b));
+const DS=['از کجا شروع کنم و ترتیب مطالعه چیست؟','سریع‌ترین مسیر برای اولین پروژه‌ی فریلنسری کدام است؟','یک برنامه‌ی ۶ ماهه برایم بچین'];
+
+function mSel(){$('#m').innerHTML=S.models.map((m,i)=>`<option value=${i}>${m[0].replace('gemini-','')} · مانده ${Math.max(0,m[1]-used(m[0]))}/${m[1]}</option>`).join('');$('#m').value=S.model}
+function dl(){$('#dl').innerHTML=[...new Set([...Object.values(S.idx),...C.flatMap(c=>c[2])])].map(x=>`<option value="${esc(x)}">`).join('')}
+
+async function ai(sys,msgs,json){
+ if(!S.key){cfgOpen();throw Error('ابتدا کلید API را در تنظیمات وارد کن')}
+ const order=[S.model,...S.models.map((_,i)=>i).filter(i=>i!=S.model)];let err='';
+ for(const i of order){const[id,lim]=S.models[i];if(used(id)>=lim)continue;
+  try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${id}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:msgs.map(m=>({role:m[0],parts:[{text:m[1]}]})),generationConfig:json?{responseMimeType:'application/json'}:{}})});
+   const d=await r.json();
+   if(!r.ok){err=d.error?.message||r.status;if(r.status==429)S.use={[day()]:{...(S.use[day()]||{}),[id]:lim}};if(r.status==429||r.status>=500||r.status==404)continue;throw Error(err)}
+   const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(!t)throw Error('پاسخ خالی بود');
+   S.use={[day()]:{...(S.use[day()]||{}),[id]:used(id)+1}};save();mSel();return t}
+  catch(e){if(e.message&&!/Failed to fetch/.test(e.message)&&!err)err=e.message;if(/Failed to fetch/.test(e.message))throw Error('اتصال برقرار نشد (VPN/اینترنت را بررسی کن)');throw e}}
+ throw Error(err?'همه‌ی مدل‌ها پر یا ناموجودند: '+err:'سهمیه‌ی امروز همه‌ی مدل‌ها تمام شده است');
+}
+const SYS=()=>`You are an expert tutor writing a Wikipedia-style article for a Persian-speaking self-learner studying AI/ML and freelancing. Reader level: ${S.lvl}. Reply in EXACTLY this format, no extra text:
+IMGQ: up to 2 short English Wikimedia Commons search keywords for useful illustrations, separated by | (or NONE)
+NEXT: 4 related or next topics separated by |
+SUGG: 4 short Persian follow-up questions for a chat separated by | (one about how this topic helps freelancing income, one about what to learn next)
+===EN===
+English article in Markdown: 5-8 short sections with ## headings: definition, intuition, how it works, examples, pitfalls. Wrap important technical terms and proper names that deserve their own article as [[Term]] (max 15, first mention only). Math in LaTeX as $..$ or $$..$$. Code in fenced blocks with a language tag.
+===FA===
+Faithful Persian translation of the same Markdown. Keep code and math unchanged. Write each link as [[English Term|Persian translation]].`;
+function parse(t){const f=k=>(t.match(new RegExp('^'+k+':(.*)$','m'))||[])[1]||'',sp=s=>s.split('|').map(x=>x.trim()).filter(Boolean);
+ const en=(t.split('===EN===')[1]||'').split('===FA===')[0].trim(),fa=(t.split('===FA===')[1]||'').trim();
+ if(!en)throw Error('پاسخ نامعتبر بود؛ دوباره تلاش کن');
+ return{img:sp(f('IMGQ')).filter(x=>x!='NONE'),next:sp(f('NEXT')),sugg:sp(f('SUGG')),en,fa}}
+function md(s){const M=[],K=[];
+ s=s.replace(/```[\s\S]*?```/g,c=>(K.push(c),'@@C'+(K.length-1)+'@@'));
+ s=s.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g,(m,a,b)=>(M.push([a||b,!!a]),'@@M'+(M.length-1)+'@@'));
+ s=s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,t,l)=>`<a class=t data-t="${esc(t.trim())}">${l||t}</a>`);
+ s=s.replace(/@@C(\d+)@@/g,(m,i)=>K[i]);
+ return marked.parse(s).replace(/@@M(\d+)@@/g,(m,i)=>katex.renderToString(M[i][0],{displayMode:M[i][1],throwOnError:false}))}
+
+function crumbs(){$('#c').innerHTML=['خانه',...path].map((p,i)=>`<a data-c=${i}>${esc(p)}</a>`).join(' › ')}
+function store(a){try{LS.setItem(key(a.t),JSON.stringify(a));S.idx[slug(a.t)]=a.t;save();dl()}catch(e){toast('حافظه‌ی مرورگر پر است؛ Export بگیر')}}
+function chatInit(a){hist=[];$('#log').innerHTML='';$('#sg').innerHTML=((a&&a.sugg.length)?a.sugg:DS).map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}
+function updProg(){const all=C.flatMap(c=>c[2]),n=all.filter(x=>S.done[x]).length;if($('#pg')){$('#pg').textContent=`${n} از ${all.length} مبحث یاد گرفته شد`;$('#pb').style.width=n/all.length*100+'%'}}
+function home(){tk++;path=[];cur=null;crumbs();
+ const sv=Object.keys(S.saved).filter(x=>S.saved[x]);
+ $('#v').innerHTML=`<h1>نقشه‌ی راه هوش مصنوعی</h1><div class=bar><i id=pb></i></div><p><span id=pg></span> · <button id=hg>راهنمایی هوش مصنوعی</button></p><p>روی هر عنوان آبی بزن تا مقاله‌اش ساخته شود. تیک بزن وقتی یادش گرفتی.</p>`
+ +(sv.length?`<details open><summary>⭐ ذخیره‌شده‌ها</summary>${sv.map(x=>`<div><a class=t data-t="${esc(x)}">${esc(x)}</a></div>`).join('')}</details>`:'')
+ +C.map(c=>`<details><summary><a class=t data-t="${esc(c[0].replace(/^.*· /,'').replace(' ⭐',''))}">${c[0]}</a> <small>— ${c[1]}</small></summary>${c[2].map(x=>`<div class=r><input type=checkbox data-d="${esc(x)}" ${S.done[x]?'checked':''}><a class=t data-t="${esc(x)}">${x}</a></div>`).join('')}</details>`).join('');
+ updProg();chatInit(null)}
+async function open(t,mode){
+ if(!t)return;if(mode=='root')path=[t];else if(mode!='jump'){const i=path.indexOf(t);i>=0?path=path.slice(0,i+1):path.push(t)}
+ crumbs();const my=++tk;let a=null;try{a=JSON.parse(LS.getItem(key(t))||'null')}catch(e){}
+ if(!a){$('#v').innerHTML='<div class=ld>در حال تولید مقاله…</div>';
+  try{const ctx=path.slice(0,-1).slice(-3).join(' > ');a={t,...parse(await ai(SYS(),[['user',`Topic: ${t}`+(ctx?`\nLearning path so far: ${ctx}`:'')]])),ts:Date.now()};store(a)}
+  catch(e){if(my==tk)$('#v').innerHTML=`<p class=er>${esc(e.message)}</p>`;return}}
+ if(my!=tk)return;cur=a;draw(a);window.scrollTo(0,0);chatInit(a)}
+function draw(a){
+ $('#v').innerHTML=`<h1>${esc(a.t)} <button id=bm>${S.saved[a.t]?'★':'☆'}</button></h1><div id=im></div><div class=art dir=ltr>${md(a.en)}</div>
+ <div class=tb><button id=ex>＋ کامل‌تر کن</button><button id=qz>🧪 کوییز</button><button id=mdx>Markdown</button><button id=pr>PDF / چاپ</button></div><div id=quiz></div>
+ <h2>ترجمه‌ی فارسی</h2><div class=art>${md(a.fa)}</div>${a.next.length?`<h3>مباحث بعدی</h3><div class=nx>${a.next.map(n=>`<a class=t data-t="${esc(n)}">${esc(n)}</a>`).join('')}</div>`:''}`;
+ hl();imgs(a)}
+async function imgs(a){
+ if(a.im==null){a.im=[];for(const q of a.img.slice(0,2)){try{const r=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=700&format=json&origin=*&gsrsearch='+encodeURIComponent(q+' filetype:bitmap|drawing'))).json();
+  const p=Object.values(r.query?.pages||{}).sort((x,y)=>x.index-y.index).map(x=>x.imageinfo?.[0]).find(x=>x?.thumburl);
+  if(p)a.im.push({u:p.thumburl,d:p.descriptionurl,l:p.extmetadata?.LicenseShortName?.value||'',c:(p.extmetadata?.Artist?.value||'').replace(/<[^>]+>/g,'').slice(0,60),q})}catch(e){}}store(a)}
+ if(cur===a&&$('#im'))$('#im').innerHTML=a.im.map(i=>`<figure><img src="${i.u}" alt="${esc(i.q)}" loading=lazy><figcaption dir=ltr>${esc(i.c)} ${esc(i.l)} · <a class=t href="${i.d}" target=_blank rel=noopener>Wikimedia Commons</a></figcaption></figure>`).join('')}
+async function expand(){const a=cur,b=$('#ex');b.disabled=true;b.textContent='…';
+ try{const r=parse(await ai(SYS(),[['user',`Topic: ${a.t}\nExisting English article:\n${a.en.slice(-5000)}\n\nWrite 3 NEW additional paragraphs that go deeper (details, advanced points, examples, pitfalls) without repeating anything. They will be appended to the article. Use the same output format; IMGQ may be NONE.`]]));
+  a.en+='\n\n'+r.en;a.fa+='\n\n'+r.fa;a.next=[...new Set([...a.next,...r.next])].slice(0,8);store(a);const y=scrollY;draw(a);scrollTo(0,y)}
+ catch(e){toast(e.message);b.disabled=false;b.textContent='＋ کامل‌تر کن'}}
+async function quiz(){const q=$('#quiz');q.innerHTML='<div class=ld>در حال ساخت کوییز…</div>';
+ try{const t=await ai('Return ONLY a JSON array of 5 objects {"q":Persian question,"o":[4 Persian options],"a":index of correct option 0-3,"e":short Persian explanation}. Keep technical terms in English.',[['user',cur.en.slice(0,6000)]],true);
+  QZ=JSON.parse(t.replace(/```json|```/g,''));q.innerHTML=QZ.map((x,i)=>`<div class=q><b>${i+1}. ${esc(x.q)}</b>${x.o.map((o,j)=>`<button data-q=${i} data-o=${j}>${esc(o)}</button>`).join('')}<p hidden id=e${i}>${esc(x.e)}</p></div>`).join('')}
+ catch(e){q.innerHTML=`<p class=er>${esc(e.message)}</p>`}}
+function ans(b){const i=+b.dataset.q,x=QZ[i];[...b.parentNode.querySelectorAll('button')].forEach((k,n)=>{k.disabled=true;if(n==x.a)k.classList.add('ok');else if(k==b)k.classList.add('bad')});$('#e'+i).hidden=false}
+const sysChat=()=>'You are a friendly expert AI tutor. Answer in Persian (keep technical terms in English), concisely, with Markdown, LaTeX math and code blocks when useful. '+(cur?`The learner is reading the article "${cur.t}":\n${cur.en.slice(0,6000)}`:'The learner is on the home page of a roadmap for learning AI and earning through freelancing. Chapters: '+C.map(c=>c[0]).join('; '));
+async function send(){const q=$('#in').value.trim();if(!q)return;$('#in').value='';const L=$('#log');
+ L.insertAdjacentHTML('beforeend',`<div class=u>${esc(q)}</div>`);const b=document.createElement('div');b.className='b';b.textContent='…';L.append(b);L.scrollTop=1e9;
+ try{hist=hist.slice(-8);const t=await ai(sysChat(),[...hist,['user',q]]);hist.push(['user',q],['model',t]);b.innerHTML=md(t);hl()}catch(e){b.textContent=e.message}L.scrollTop=1e9}
+function cfgOpen(){$('#ky').value=S.key;$('#mdl').value=S.models.map(m=>m.join(',')).join('\n');$('#cfg').showModal()}
+function exp(){save();const o={};for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k.startsWith('wk:'))o[k]=LS.getItem(k)}const s=JSON.parse(o['wk:s']||'{}');delete s.key;o['wk:s']=JSON.stringify(s);dlf('wiki-backup.json',JSON.stringify(o),'application/json')}
+function init(){document.documentElement.dataset.t=S.theme;$('#lv').value=S.lvl;mSel();dl();home()}
+
+document.addEventListener('click',e=>{const T=e.target,a=T.closest('a.t');
+ if(a&&!a.getAttribute('href')){e.preventDefault();return open(a.dataset.t)}
+ if(T.dataset.c!=null){const i=+T.dataset.c;if(!i)return home();path=path.slice(0,i);return open(path[i-1],'jump')}
+ if(T.dataset.q!=null)return ans(T);
+ if(T.dataset.s){$('#in').value=T.dataset.s;return send()}
+ if(T.dataset.d!=null)return;
+ ({home,ex:expand,qz:quiz,send,cfgb:cfgOpen,exp,cls:()=>$('#cfg').close(),
+  hg(){$('#ch').open=true;$('#in').value='با توجه به این نقشه‌راه، از کجا شروع کنم و ترتیب مطالعه‌ی پیشنهادی تو چیست؟';send();$('#ch').scrollIntoView()},
+  bm(){S.saved[cur.t]=!S.saved[cur.t];save();T.textContent=S.saved[cur.t]?'★':'☆'},
+  mdx(){dlf(cur.t+'.md',`# ${cur.t}\n\n${cur.en}\n\n## ترجمه‌ی فارسی\n\n${cur.fa}`,'text/markdown')},
+  pr:()=>print(),
+  th(){S.theme=S.theme=='dark'?'light':'dark';save();document.documentElement.dataset.t=S.theme},
+  svc(){S.key=$('#ky').value.trim();const m=$('#mdl').value.split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(l=>l[0]).map(l=>[l[0],+l[1]||250]);if(m.length)S.models=m;S.model=Math.min(S.model,S.models.length-1);save();mSel();$('#cfg').close()}
+ })[T.id]?.()});
+document.addEventListener('change',e=>{const T=e.target;if(T.dataset.d!=null){S.done[T.dataset.d]=T.checked;save();updProg()}});
+$('#m').onchange=e=>{S.model=+e.target.value;save()};
+$('#lv').onchange=e=>{S.lvl=e.target.value;save();if(path.length)open(path[path.length-1],'jump')};
+$('#sq').onkeydown=e=>{if(e.key=='Enter'){open(e.target.value.trim(),'root');e.target.blur()}};
+$('#in').onkeydown=e=>{if(e.key=='Enter')send()};
+$('#imp').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text()),k=S.key;for(const x in o)if(x.startsWith('wk:'))LS.setItem(x,o[x]);S=Object.assign({},D,JSON.parse(LS.getItem('wk:s')));S.key=k;save();init();$('#cfg').close();toast('وارد شد ✓')}catch(x){toast('فایل نامعتبر است')}};
+init();
+</script></body></html>
